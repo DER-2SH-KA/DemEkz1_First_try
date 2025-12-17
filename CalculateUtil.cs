@@ -23,6 +23,11 @@ namespace DemEkz1_First_try.Util
                 if (b < 0)
                     throw new ArgumentException("Параметр 'b' должен быть больше нуля");
 
+                if (quantityOfNeededProducts < 1)
+                {
+                    throw new ArgumentException("Параметр количества производимой продукции не может быть меньше единицы");
+                }
+
                 using (DemEkz1_ViPKSEntities Context = new DemEkz1_ViPKSEntities())
                 {
                     TipProducta tipProducta = Context.TipProducta.Where(e => e.Id == tipProduckciaId).First();
